@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ショップ・SNS | つなぐ薬局 柏さくら台</title>
+<style>
+  :root {
+    --brand: #1a7f5a;
+    --brand-dark: #115c40;
+    --background: #f4f7f6;
+    --surface: #ffffff;
+    --text: #222831;
+    --muted: #5f6875;
+    --border: #dfe7e3;
+    --disabled: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+  }
+  header {
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .store-name {
+    margin: 0;
+    color: var(--brand-dark);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  h1 {
+    margin: 10px 0 0;
+    font-size: 24px;
+    line-height: 1.4;
+  }
+  .intro {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .item-card,
+  .item-disabled {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  a.item-card {
+    color: var(--brand-dark);
+    text-decoration: none;
+  }
+  a.item-card:active { opacity: 0.78; }
+  .item-disabled {
+    background: var(--disabled);
+    color: var(--muted);
+  }
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    min-height: 32px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #ffffff;
+    font-size: 18px;
+  }
+  .item-disabled .icon { background: #8d96a3; }
+  .status {
+    margin-left: auto;
+    padding-left: 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 16px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="store-name">つなぐ薬局 柏さくら台</p>
+      <h1>ショップ・SNS</h1>
+      <p class="intro">ご利用になりたい項目を選んでください。</p>
+    </header>
+    <div class="item-list" id="item-list"></div>
+    <footer>つなぐ薬局 柏さくら台</footer>
+  </main>
+
+<script id="embedded-config" type="application/json">
+{
+  "_comment": "さくら台LINE中間ページの設定。TBD_で始まる値は準備中として表示する。未確定のURLや本文は推測で補完しない。",
+  "storeName": "つなぐ薬局 柏さくら台",
+  "logEndpoint": "TBD_LOG_ENDPOINT_SAKURADAI",
+  "infoItems": [
+    {
+      "item": "rakutenPoints",
+      "type": "accordion",
+      "label": "楽天ポイント",
+      "icon": "R",
+      "content": "TBD_RAKUTEN_POINTS_TEXT"
+    },
+    {
+      "item": "coupon",
+      "type": "link",
+      "label": "クーポン",
+      "icon": "C",
+      "url": "TBD_COUPON_URL"
+    },
+    {
+      "item": "recommendedProducts",
+      "type": "link",
+      "label": "おすすめ商品",
+      "icon": "P",
+      "url": "TBD_RECOMMENDED_PRODUCTS_URL"
+    }
+  ],
+  "shopItems": [
+    {
+      "item": "onlineShop",
+      "type": "link",
+      "label": "オンラインショップ",
+      "icon": "S",
+      "url": "https://tsunagup.raku-uru.jp/?utm_source=line&utm_medium=richmenu&utm_campaign=sakuradai_shop"
+    },
+    {
+      "item": "instagram",
+      "type": "link",
+      "label": "Instagram",
+      "icon": "I",
+      "url": "https://www.instagram.com/tsunagupharmacy_wise/"
+    },
+    {
+      "item": "facebook",
+      "type": "link",
+      "label": "Facebook",
+      "icon": "F",
+      "url": "https://www.facebook.com/tsunagup.kashiwa/"
+    }
+  ]
+}
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var config = JSON.parse(document.getElementById("embedded-config").textContent);
+  var list = document.getElementById("item-list");
+
+  function isPending(value) {
+    return typeof value !== "string" || value.trim() === "" || value.indexOf("TBD_") === 0;
+  }
+
+  function isHttps(value) {
+    if (isPending(value)) return false;
+    try {
+      var parsed = new URL(value);
+      return parsed.protocol === "https:" && parsed.hostname !== "";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function addIdentity(node, entry) {
+    node.setAttribute("data-item", entry.item);
+  }
+
+  function makeIcon(text) {
+    var icon = document.createElement("span");
+    icon.className = "icon";
+    icon.textContent = text || "•";
+    return icon;
+  }
+
+  function sendMeasurement(itemName) {
+    if (!isHttps(config.logEndpoint)) return;
+    if (typeof navigator === "undefined" || typeof navigator.sendBeacon !== "function") return;
+    try {
+      navigator.sendBeacon(config.logEndpoint, JSON.stringify({ item: itemName }));
+    } catch (error) {
+      return;
+    }
+  }
+
+  function makeDisabled(entry) {
+    var disabled = document.createElement("div");
+    disabled.className = "item-disabled";
+    disabled.setAttribute("role", "link");
+    disabled.setAttribute("aria-disabled", "true");
+    addIdentity(disabled, entry);
+    disabled.appendChild(makeIcon(entry.icon));
+    var label = document.createElement("span");
+    label.textContent = entry.label;
+    disabled.appendChild(label);
+    var status = document.createElement("span");
+    status.className = "status";
+    status.textContent = "準備中";
+    disabled.appendChild(status);
+    return disabled;
+  }
+
+  function makeLink(entry) {
+    var anchor = document.createElement("a");
+    anchor.className = "item-card";
+    anchor.href = entry.url;
+    anchor.target = "_blank";
+    anchor.rel = "noopener";
+    addIdentity(anchor, entry);
+    anchor.appendChild(makeIcon(entry.icon));
+    var label = document.createElement("span");
+    label.textContent = entry.label;
+    anchor.appendChild(label);
+    anchor.addEventListener("click", function () {
+      sendMeasurement(entry.item);
+    });
+    return anchor;
+  }
+
+  (config.shopItems || []).forEach(function (entry) {
+    if (entry.type === "link" && isHttps(entry.url)) {
+      list.appendChild(makeLink(entry));
+      return;
+    }
+    list.appendChild(makeDisabled(entry));
+  });
+})();
+</script>
+</body>
+</html>

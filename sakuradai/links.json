@@ -1,0 +1,51 @@
+{
+  "_comment": "さくら台LINE中間ページの設定。TBD_で始まる値は準備中として表示する。未確定のURLや本文は推測で補完しない。",
+  "storeName": "つなぐ薬局 柏さくら台",
+  "logEndpoint": "TBD_LOG_ENDPOINT_SAKURADAI",
+  "infoItems": [
+    {
+      "item": "rakutenPoints",
+      "type": "accordion",
+      "label": "楽天ポイント",
+      "icon": "R",
+      "content": "TBD_RAKUTEN_POINTS_TEXT"
+    },
+    {
+      "item": "coupon",
+      "type": "link",
+      "label": "クーポン",
+      "icon": "C",
+      "url": "TBD_COUPON_URL"
+    },
+    {
+      "item": "recommendedProducts",
+      "type": "link",
+      "label": "おすすめ商品",
+      "icon": "P",
+      "url": "TBD_RECOMMENDED_PRODUCTS_URL"
+    }
+  ],
+  "shopItems": [
+    {
+      "item": "onlineShop",
+      "type": "link",
+      "label": "オンラインショップ",
+      "icon": "S",
+      "url": "https://tsunagup.raku-uru.jp/?utm_source=line&utm_medium=richmenu&utm_campaign=sakuradai_shop"
+    },
+    {
+      "item": "instagram",
+      "type": "link",
+      "label": "Instagram",
+      "icon": "I",
+      "url": "https://www.instagram.com/tsunagupharmacy_wise/"
+    },
+    {
+      "item": "facebook",
+      "type": "link",
+      "label": "Facebook",
+      "icon": "F",
+      "url": "https://www.facebook.com/tsunagup.kashiwa/"
+    }
+  ]
+}
